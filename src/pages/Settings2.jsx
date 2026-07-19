@@ -26,7 +26,7 @@ export default function SettingsPage() {
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-background rounded">
               <span className="text-white">Email</span>
-              <span className="text-secondary">john@company.com</span>
+              <span className="text-secondary">admin@supplysense.ai</span>
             </div>
             <div className="flex items-center justify-between p-3 bg-background rounded">
               <span className="text-white">Role</span>

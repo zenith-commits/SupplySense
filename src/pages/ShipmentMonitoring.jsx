@@ -160,7 +160,30 @@ export default function ShipmentMonitoring() {
       {/* Shipment Timeline */}
       <motion.div variants={itemVariants} className="card">
         <h2 className="text-lg font-semibold text-white mb-6">Active Shipments</h2>
-        <ShipmentTimeline shipments={filtered} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {filtered.map((shipment) => (
+    <div
+      key={shipment.id}
+      className="rounded-2xl border border-gray-700 bg-[#111827] p-6"
+    >
+      <h2 className="text-lg font-bold text-white">
+        {shipment.id}
+      </h2>
+
+      <p className="text-gray-300 mt-2">
+        Status: {shipment.status}
+      </p>
+
+      <p className="text-gray-300">
+        Priority: {shipment.priority}
+      </p>
+
+      <p className="text-gray-300">
+        Impact: ${shipment.estimatedImpact}
+      </p>
+    </div>
+  ))}
+</div>
       </motion.div>
     </motion.div>
   );

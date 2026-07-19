@@ -1,85 +1,205 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { TrendingUp, AlertCircle, CheckCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  Clock3,
+  Package,
+  ShieldCheck,
+  ArrowRight,
+} from "lucide-react";
 
-const getRiskColor = (score) => {
-  if (score >= 70) return { bg: "bg-danger/10", text: "text-danger", label: "High Risk" };
-  if (score >= 50) return { bg: "bg-warning/10", text: "text-warning", label: "Medium Risk" };
-  return { bg: "bg-success/10", text: "text-success", label: "Low Risk" };
+const getRisk = (score) => {
+  if (score >= 70)
+    return {
+      label: "High",
+      color: "text-red-400",
+      bg: "bg-red-500/15",
+      bar: "bg-red-500",
+    };
+
+  if (score >= 50)
+    return {
+      label: "Medium",
+      color: "text-yellow-400",
+      bg: "bg-yellow-500/15",
+      bar: "bg-yellow-500",
+    };
+
+  return {
+    label: "Low",
+    color: "text-green-400",
+    bg: "bg-green-500/15",
+    bar: "bg-green-500",
+  };
 };
 
 export default function SupplierCard({ supplier, onSelect }) {
-  const riskColor = getRiskColor(supplier.riskScore);
+  const risk = getRisk(supplier.riskScore);
 
   return (
     <motion.div
-      whileHover={{ scale: 1.02, y: -5 }}
+      whileHover={{
+        y: -6,
+        scale: 1.02,
+      }}
+      transition={{ duration: .2 }}
       onClick={() => onSelect(supplier)}
-      className="card cursor-pointer group"
+      className="cursor-pointer rounded-2xl border border-gray-800 bg-[#111827] p-6 hover:border-indigo-500 transition-all"
     >
-      {/* Header */}
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex-1">
-          <h3 className="text-white font-semibold mb-1">{supplier.name}</h3>
-          <p className="text-secondary text-xs">{supplier.id}</p>
+      <div className="flex justify-between items-start mb-5">
+
+        <div>
+
+          <h2 className="text-lg font-bold text-white">
+
+            {supplier.name}
+
+          </h2>
+
+          <p className="text-xs text-gray-400 mt-1">
+
+            {supplier.id}
+
+          </p>
+
         </div>
-        <div className={`p-2 rounded-lg ${riskColor.bg}`}>
-          <AlertCircle size={18} className={riskColor.text} />
+
+        <div
+          className={`px-3 py-1 rounded-full text-xs font-semibold ${risk.bg} ${risk.color}`}
+        >
+          {risk.label}
         </div>
+
       </div>
 
-      {/* Risk Score */}
-      <div className="mb-4">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-secondary text-xs">Risk Score</span>
-          <span className={`text-sm font-bold ${riskColor.text}`}>{supplier.riskScore}%</span>
+      <div className="mb-5">
+
+        <div className="flex justify-between mb-2">
+
+          <span className="text-gray-400 text-sm">
+
+            Risk Score
+
+          </span>
+
+          <span className={risk.color}>
+
+            {supplier.riskScore}%
+
+          </span>
+
         </div>
-        <div className="w-full bg-border rounded-full h-2 overflow-hidden">
+
+        <div className="w-full h-2 rounded-full bg-gray-700">
+
           <motion.div
             initial={{ width: 0 }}
-            animate={{ width: `${supplier.riskScore}%` }}
-            transition={{ duration: 0.5 }}
-            className={`h-full rounded-full ${
-              supplier.riskScore >= 70
-                ? "bg-danger"
-                : supplier.riskScore >= 50
-                ? "bg-warning"
-                : "bg-success"
-            }`}
+            animate={{
+              width: `${supplier.riskScore}%`,
+            }}
+            className={`h-full rounded-full ${risk.bar}`}
           />
+
         </div>
+
       </div>
 
-      {/* Metrics Grid */}
-      <div className="grid grid-cols-2 gap-3 mb-4">
-        <div className="bg-background rounded p-2">
-          <p className="text-secondary text-xs mb-1">On-Time Delivery</p>
-          <p className="text-white text-sm font-semibold">{supplier.onTimeDeliveryRate}%</p>
+      <div className="grid grid-cols-2 gap-4 mb-6">
+
+        <div className="rounded-xl bg-[#1F2937] p-3">
+
+          <Clock3
+            size={16}
+            className="text-indigo-400 mb-2"
+          />
+
+          <p className="text-xs text-gray-400">
+
+            Lead Time
+
+          </p>
+
+          <p className="text-white font-semibold">
+
+            {supplier.leadTimeDays} Days
+
+          </p>
+
         </div>
 
-        <div className="bg-background rounded p-2">
-          <p className="text-secondary text-xs mb-1">Lead Time</p>
-          <p className="text-white text-sm font-semibold">{supplier.leadTimeDays}d</p>
+        <div className="rounded-xl bg-[#1F2937] p-3">
+
+          <ShieldCheck
+            size={16}
+            className="text-green-400 mb-2"
+          />
+
+          <p className="text-xs text-gray-400">
+
+            Quality
+
+          </p>
+
+          <p className="text-white font-semibold">
+
+            {supplier.qualityScore}%
+
+          </p>
+
         </div>
 
-        <div className="bg-background rounded p-2">
-          <p className="text-secondary text-xs mb-1">Fulfillment</p>
-          <p className="text-white text-sm font-semibold">{supplier.fulfillmentRate}%</p>
+        <div className="rounded-xl bg-[#1F2937] p-3">
+
+          <Package
+            size={16}
+            className="text-blue-400 mb-2"
+          />
+
+          <p className="text-xs text-gray-400">
+
+            Orders
+
+          </p>
+
+          <p className="text-white font-semibold">
+
+            {supplier.totalOrders}
+
+          </p>
+
         </div>
 
-        <div className="bg-background rounded p-2">
-          <p className="text-secondary text-xs mb-1">Quality</p>
-          <p className="text-white text-sm font-semibold">{supplier.qualityScore}%</p>
+        <div className="rounded-xl bg-[#1F2937] p-3">
+
+          <AlertTriangle
+            size={16}
+            className="text-orange-400 mb-2"
+          />
+
+          <p className="text-xs text-gray-400">
+
+            On-Time
+
+          </p>
+
+          <p className="text-white font-semibold">
+
+            {supplier.onTimeDeliveryRate}%
+
+          </p>
+
         </div>
+
       </div>
 
-      {/* Footer */}
-      <div className="pt-3 border-t border-border flex items-center justify-between">
-        <span className="text-secondary text-xs">{supplier.totalOrders} orders</span>
-        <span className="text-primary text-xs font-medium group-hover:translate-x-1 transition-transform">
-          View Details →
-        </span>
-      </div>
+      <button className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 py-3 text-white font-semibold flex justify-center items-center gap-2 transition">
+
+        View Supplier
+
+        <ArrowRight size={18} />
+
+      </button>
+
     </motion.div>
   );
 }
